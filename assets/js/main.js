@@ -110,7 +110,7 @@
         var m = new ymaps.Map(mapEl, { center: [lat, lng], zoom: zoom, controls: [] }, { autoFitToViewport: 'always' });
         m.controls.add(new ymaps.control.ZoomControl({ options: { size: 'small', position: { right: 10, top: 10 } } }));
         m.behaviors.disable('scrollZoom');
-        m.geoObjects.add(new ymaps.Placemark([lat, lng], { hintContent: mapEl.dataset.title, balloonContent: mapEl.dataset.title }, { preset: 'islands#greenDotIcon' }));
+        m.geoObjects.add(new ymaps.Placemark([lat, lng], { hintContent: mapEl.dataset.title, balloonContent: mapEl.dataset.title }, { preset: 'islands#darkGreenDotIcon' }));
       });
     };
     document.head.appendChild(sc);
