@@ -95,6 +95,33 @@
   });
   show(0);
 
+  // map: Yandex JS API, loaded when the block comes near the screen
+  var mapEl = document.getElementById('map');
+  var lat = Number(mapEl.dataset.lat), lng = Number(mapEl.dataset.lng), zoom = Number(mapEl.dataset.zoom);
+  function mapFallback() {
+    mapEl.outerHTML = '<iframe src="https://yandex.ru/map-widget/v1/?ll=' + lng + '%2C' + lat + '&z=' + zoom + '&pt=' + lng + '%2C' + lat + '%2Cpm2grm" title="' + mapEl.dataset.title + ' на карте" allowfullscreen></iframe>';
+  }
+  function mapInit() {
+    var sc = document.createElement('script');
+    sc.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
+    sc.onerror = mapFallback;
+    sc.onload = function () {
+      ymaps.ready(function () {
+        var m = new ymaps.Map(mapEl, { center: [lat, lng], zoom: zoom, controls: [] }, { autoFitToViewport: 'always' });
+        m.controls.add(new ymaps.control.ZoomControl({ options: { size: 'small', position: { right: 10, top: 10 } } }));
+        m.behaviors.disable('scrollZoom');
+        m.geoObjects.add(new ymaps.Placemark([lat, lng], { hintContent: mapEl.dataset.title, balloonContent: mapEl.dataset.title }, { preset: 'islands#greenDotIcon' }));
+      });
+    };
+    document.head.appendChild(sc);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { io.disconnect(); mapInit(); }
+    }, { rootMargin: '400px' });
+    io.observe(mapEl);
+  } else { mapInit(); }
+
   // "Мы на связи" button on phones
   var fab = document.getElementById('fab');
   var fabBtn = fab.querySelector('.contact-fab__toggle');
